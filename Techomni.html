@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechOmni – Reparación de Equipos y Hardware</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2e;
+    --navy-mid: #162843;
+    --navy-light: #1e3a5f;
+    --gold: #c9972a;
+    --gold-light: #e8b84b;
+    --gold-pale: #f5d98a;
+    --white: #f5f0e8;
+    --gray: #8a8f9a;
+    --text: #dde4ed;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(13, 27, 46, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 151, 42, 0.25);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2.5rem;
+  }
+  nav ul a {
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: .45rem 1.2rem;
+    border-radius: 4px;
+    font-weight: 700 !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,151,42,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(30,58,95,0.5) 0%, transparent 60%),
+      var(--navy);
+  }
+
+  .grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,151,42,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,151,42,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    max-width: 1200px; width: 100%;
+  }
+
+  .hero-text h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: .95;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .hero-text h1 span { color: var(--gold); }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--gray);
+    margin: 1.2rem 0 2rem;
+    letter-spacing: .5px;
+    line-height: 1.6;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hero-badges {
+    display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+  .badge {
+    border: 1px solid rgba(201,151,42,0.4);
+    padding: .3rem .8rem;
+    font-size: .8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-pale);
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: .9rem 2.2rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background .2s, transform .15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: .9rem 2.2rem;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-left: 1rem;
+    transition: background .2s, color .2s, transform .15s;
+    background: transparent; cursor: pointer;
+  }
+  .btn-outline:hover { background: rgba(201,151,42,0.1); transform: translateY(-2px); }
+
+  .hero-logo-wrap {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  .logo-glow {
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,151,42,0.15) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.08); opacity: .6; }
+  }
+
+  .hero-logo-wrap img {
+    width: 360px;
+    max-width: 100%;
+    position: relative; z-index: 2;
+    filter: drop-shadow(0 0 40px rgba(201,151,42,0.3));
+    animation: floatLogo 6s ease-in-out infinite;
+  }
+  @keyframes floatLogo {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,151,42,0.2);
+    border-bottom: 1px solid rgba(201,151,42,0.2);
+    padding: 2rem;
+    display: flex; justify-content: center;
+  }
+  .stats-inner {
+    max-width: 1200px; width: 100%;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center; gap: 1rem;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .9rem;
+    letter-spacing: 1px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-top: .3rem;
+    font-weight: 500;
+  }
+
+  /* ─── SECTIONS SHARED ─── */
+  section { padding: 6rem 2rem; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: .8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: .6rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .divider {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  /* ─── SERVICES ─── */
+  #servicios { background: var(--navy); }
+
+  .services-header { margin-bottom: 3rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,151,42,0.15);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color .3s, transform .3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height .35s;
+  }
+  .service-card:hover { border-color: rgba(201,151,42,0.5); transform: translateY(-4px); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: .6rem;
+  }
+  .service-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: .92rem;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+  .service-price {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gold-pale);
+    border-top: 1px solid rgba(201,151,42,0.2);
+    padding-top: .8rem;
+    width: 100%;
+  }
+
+  /* ─── PROGRAMA ─── */
+  #programa { background: var(--navy-mid); }
+
+  .programa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .programa-features {
+    list-style: none;
+    margin: 2rem 0;
+  }
+  .programa-features li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-family: 'Inter', sans-serif;
+    font-size: .95rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .feature-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(201,151,42,0.15);
+    border: 1px solid var(--gold);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: .75rem;
+    margin-top: 2px;
+  }
+
+  .download-card {
+    background: var(--navy);
+    border: 1px solid rgba(201,151,42,0.25);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .download-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .download-card .app-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .download-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: .5rem;
+  }
+  .download-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: .9rem;
+    color: var(--gray);
+    margin-bottom: 1.8rem;
+    line-height: 1.6;
+  }
+  .download-meta {
+    display: flex; justify-content: center; gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .download-meta span {
+    font-size: .8rem;
+    color: var(--gray);
+    letter-spacing: .5px;
+  }
+  .download-meta strong { color: var(--gold-pale); }
+
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background .2s, transform .15s;
+    border: none; cursor: pointer;
+    width: 100%;
+    justify-content: center;
+  }
+  .btn-download:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-download svg { width: 20px; height: 20px; }
+
+  .version-badge {
+    display: inline-block;
+    background: rgba(201,151,42,0.12);
+    border: 1px solid rgba(201,151,42,0.3);
+    color: var(--gold-pale);
+    font-size: .75rem;
+    letter-spacing: 1px;
+    padding: .25rem .75rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  /* ─── PROCESO ─── */
+  #proceso { background: var(--navy); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .step {
+    text-align: center;
+    padding: 0 1.5rem;
+    position: relative;
+  }
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--navy-mid);
+    border: 2px solid var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative; z-index: 2;
+  }
+  .step h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: .5rem;
+  }
+  .step p {
+    font-family: 'Inter', sans-serif;
+    font-size: .88rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ─── CONTACTO ─── */
+  #contacto { background: var(--navy-mid); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .contact-info h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-item {
+    display: flex; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-item-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .contact-item-text strong {
+    display: block;
+    font-size: .9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: .25rem;
+  }
+  .contact-item-text span {
+    font-family: 'Inter', sans-serif;
+    font-size: .9rem;
+    color: var(--gray);
+  }
+
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group {
+    display: flex; flex-direction: column; gap: .4rem;
+  }
+  .form-group label {
+    font-size: .8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-pale);
+    font-weight: 600;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--navy);
+    border: 1px solid rgba(201,151,42,0.2);
+    border-radius: 4px;
+    padding: .75rem 1rem;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--navy); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080f1a;
+    border-top: 1px solid rgba(201,151,42,0.2);
+    padding: 3rem 2rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 2.5rem;
+  }
+  .footer-brand .nav-logo {
+    display: block; margin-bottom: 1rem; font-size: 2rem;
+  }
+  .footer-brand p {
+    font-family: 'Inter', sans-serif;
+    font-size: .9rem;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 300px;
+  }
+  .footer-col h4 {
+    font-size: .8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .6rem; }
+  .footer-col ul a {
+    text-decoration: none;
+    color: var(--gray);
+    font-family: 'Inter', sans-serif;
+    font-size: .9rem;
+    transition: color .2s;
+  }
+  .footer-col ul a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: .85rem;
+    color: var(--gray);
+  }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-logo-wrap { order: -1; }
+    .hero-logo-wrap img { width: 260px; }
+    .hero-badges { justify-content: center; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .programa-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .process-steps::before { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: .5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">TECH<span>OMNI</span></a>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#programa">Programa</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="section-tag">Reparación profesional</div>
+      <h1>TECH<span>OMNI</span></h1>
+      <p class="hero-tagline">Arreglamos cualquier ordenador o cualquier dispositivo.<br>Diagnóstico experto, reparación rápida, garantía total.</p>
+      <div class="hero-badges">
+        <span class="badge">⚡ Reparación Express</span>
+        <span class="badge">🛡️ Garantía 6 meses</span>
+        <span class="badge">💻 Hardware & Software</span>
+      </div>
+      <a href="#servicios" class="btn-primary">Ver servicios</a>
+      <a href="#programa" class="btn-outline">Descargar programa</a>
+    </div>
+    <div class="hero-logo-wrap">
+      <div class="logo-glow"></div>
+      <img src="ChatGPT Image 11 may 2026, 19_02_45.png" alt="TechOmni Logo" />
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">2500+</div>
+      <div class="stat-label">Equipos reparados</div>
+    </div>
+    <div>
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Satisfacción cliente</div>
+    </div>
+    <div>
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Plazo medio entrega</div>
+    </div>
+    <div>
+      <div class="stat-num">6</div>
+      <div class="stat-label">Meses de garantía</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="section-tag">Lo que hacemos</div>
+      <h2 class="section-title">NUESTROS SERVICIOS</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Reparación profesional de todo tipo de equipos informáticos y dispositivos electrónicos, con piezas originales y garantía incluida.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3>Reparación de Ordenadores</h3>
+        <p>Diagnóstico completo y reparación de PCs de sobremesa. Cambio de componentes, limpieza interna, sustitución de piezas dañadas y optimización del sistema.</p>
+        <span class="service-price">Diagnóstico gratuito · Desde 29€</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Reparación de Portátiles</h3>
+        <p>Sustitución de pantallas, teclados, baterías, puertos y placas base. Recuperación de datos y reinstalación de sistemas operativos.</p>
+        <span class="service-price">Diagnóstico gratuito · Desde 35€</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Dispositivos Móviles</h3>
+        <p>Reparación de smartphones y tablets. Pantallas rotas, baterías agotadas, conectores de carga y problemas de software.</p>
+        <span class="service-price">Diagnóstico gratuito · Desde 25€</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Actualización de Hardware</h3>
+        <p>Ampliación de RAM, cambio a SSD, instalación de tarjetas gráficas y mejora de refrigeración para maximizar el rendimiento de tu equipo.</p>
+        <span class="service-price">Consulta personalizada</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔐</div>
+        <h3>Seguridad y Virus</h3>
+        <p>Eliminación de malware, ransomware y virus. Instalación y configuración de sistemas de seguridad y recuperación de archivos cifrados.</p>
+        <span class="service-price">Desde 39€</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💾</div>
+        <h3>Recuperación de Datos</h3>
+        <p>Recuperación de archivos de discos duros dañados, SSDs, memorias USB y tarjetas SD. Servicio urgente disponible.</p>
+        <span class="service-price">Presupuesto sin compromiso</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMA -->
+<section id="programa">
+  <div class="section-inner">
+    <div class="programa-grid">
+      <div>
+        <div class="section-tag">Software TechOmni</div>
+        <h2 class="section-title">DIAGNÓSTICO INTELIGENTE PARA TU PC</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">Nuestro programa gratuito analiza en profundidad el estado de tu ordenador y te ofrece un informe detallado en minutos.</p>
+        <ul class="programa-features">
+          <li>
+            <span class="feature-check">✓</span>
+            <span><strong style="color: var(--white);">Análisis completo del sistema</strong> — CPU, RAM, disco duro, temperatura, voltajes y más.</span>
+          </li>
+          <li>
+            <span class="feature-check">✓</span>
+            <span><strong style="color: var(--white);">Detección de fallos hardware</strong> — Identifica piezas que están fallando antes de que causen problemas graves.</span>
+          </li>
+          <li>
+            <span class="feature-check">✓</span>
+            <span><strong style="color: var(--white);">Análisis de malware</strong> — Detecta procesos sospechosos y posibles amenazas de seguridad.</span>
+          </li>
+          <li>
+            <span class="feature-check">✓</span>
+            <span><strong style="color: var(--white);">Informe PDF exportable</strong> — Genera un informe profesional que puedes enviarnos para presupuesto inmediato.</span>
+          </li>
+          <li>
+            <span class="feature-check">✓</span>
+            <span><strong style="color: var(--white);">100% gratuito y sin instalación</strong> — Portable, sin anuncios ni datos de terceros.</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="download-card">
+          <span class="app-icon">🔍</span>
+          <span class="version-badge">v2.4.1 — Actualizado 2025</span>
+          <h3>TechOmni Checker</h3>
+          <p>Descarga gratis el programa de diagnóstico, analiza tu equipo y envíanos el informe para recibir un presupuesto sin compromiso.</p>
+          <a href="#" class="btn-download" onclick="alert('El archivo de descarga se configurará con el instalador real de TechOmni Checker.'); return false;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar gratis — Windows
+          </a>
+          <div class="download-meta">
+            <span>📦 <strong>12 MB</strong></span>
+            <span>🪟 <strong>Win 10/11</strong></span>
+            <span>⚡ <strong>Portable</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="section-inner">
+    <div style="text-align: center; margin-bottom: 4rem;">
+      <div class="section-tag">Cómo trabajamos</div>
+      <h2 class="section-title">EL PROCESO</h2>
+      <div class="divider" style="margin: 1rem auto 0;"></div>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Diagnóstico</h3>
+        <p>Analizamos tu equipo en profundidad, tanto con nuestro programa como manualmente. Diagnóstico siempre gratuito.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Presupuesto</h3>
+        <p>Te enviamos un presupuesto claro y detallado sin letra pequeña. Sin sorpresas, sin costes ocultos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Reparación</h3>
+        <p>Nuestros técnicos reparan tu equipo con piezas de calidad. Te mantenemos informado en todo momento.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Entrega</h3>
+        <p>Recoge tu dispositivo listo para funcionar, con garantía de 6 meses incluida en la reparación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-tag">Habla con nosotros</div>
+        <h2 class="section-title">CONTACTO</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle" style="margin-bottom: 2.5rem;">¿Tienes un equipo con problemas? Cuéntanos qué le pasa y te respondemos en menos de una hora.</p>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-item-icon">📍</span>
+            <div class="contact-item-text">
+              <strong>Dirección</strong>
+              <span>Vélez-Málaga, Andalucía, España</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">📞</span>
+            <div class="contact-item-text">
+              <strong>Teléfono</strong>
+              <span>+34 600 000 000</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">✉️</span>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>info@techomni.es</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">🕐</span>
+            <div class="contact-item-text">
+              <strong>Horario</strong>
+              <span>Lunes–Viernes: 9:00 – 19:00 · Sábado: 10:00 – 14:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" placeholder="Tu nombre" />
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" placeholder="+34 600 000 000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="tu@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Tipo de dispositivo</label>
+            <select>
+              <option value="">Selecciona un dispositivo</option>
+              <option>Ordenador de sobremesa</option>
+              <option>Portátil</option>
+              <option>Smartphone / Tablet</option>
+              <option>Otro dispositivo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Describe el problema</label>
+            <textarea placeholder="Cuéntanos qué le ocurre a tu equipo..."></textarea>
+          </div>
+          <button class="btn-primary" type="button" onclick="alert('¡Mensaje recibido! Te responderemos en breve.')">
+            Enviar consulta →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">TECH<span>OMNI</span></a>
+      <p>Arreglamos cualquier ordenador o cualquier dispositivo. Servicio técnico profesional con garantía y diagnóstico gratuito.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Reparación de PCs</a></li>
+        <li><a href="#servicios">Reparación de portátiles</a></li>
+        <li><a href="#servicios">Dispositivos móviles</a></li>
+        <li><a href="#servicios">Actualización hardware</a></li>
+        <li><a href="#servicios">Eliminación de virus</a></li>
+        <li><a href="#servicios">Recuperación de datos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#programa">Descargar programa</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Términos de uso</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 <span>TechOmni</span> — Todos los derechos reservados</span>
+    <span>Vélez-Málaga, Andalucía · info@techomni.es</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('nav ul a:not(.nav-cta)').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .step, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
